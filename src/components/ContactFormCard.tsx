@@ -34,6 +34,15 @@ const webMcpParameterDescriptions = {
   name: { toolparamdescription: "Full name of the person making the inquiry." },
 } satisfies Record<string, React.InputHTMLAttributes<HTMLInputElement>>;
 
+function readContactValues(form: HTMLFormElement): ContactValues {
+  const data = new FormData(form);
+  const field = (name: keyof ContactValues) => {
+    const value = data.get(name);
+    return typeof value === "string" ? value : "";
+  };
+  return { email: field("email"), message: field("message"), name: field("name"), verify: field("verify") };
+}
+
 const ContactFormCard = () => {
   const { t } = useSettings();
   const { contact } = siteContent;
@@ -113,7 +122,7 @@ const ContactFormCard = () => {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formElement = event.currentTarget;
-    const values = Object.fromEntries(new FormData(formElement)) as unknown as ContactValues;
+    const values = readContactValues(formElement);
     const invalid = invalidContactFields(values);
     setInvalidFields(invalid);
     const submitEvent = event.nativeEvent as SubmitEvent;
@@ -138,7 +147,7 @@ const ContactFormCard = () => {
       className="glass-panel p-8"
       onChange={(event) => {
         if (invalidFields.length > 0) {
-          const values = Object.fromEntries(new FormData(event.currentTarget)) as unknown as ContactValues;
+          const values = readContactValues(event.currentTarget);
           setInvalidFields(invalidContactFields(values));
         }
       }}

@@ -68,6 +68,7 @@ describe("CV PDF text rendering", () => {
       const lines = [
         ...stdout.matchAll(/<line xMin="([^"]+)" yMin="([^"]+)" xMax="([^"]+)" yMax="([^"]+)">([\s\S]*?)<\/line>/g),
       ]
+        .values()
         .map((match) => ({
           text: [...match[5].matchAll(/<word [^>]*>([^<]+)<\/word>/g)].map((word) => word[1]).join(" "),
           words: [
@@ -79,7 +80,8 @@ describe("CV PDF text rendering", () => {
           })),
           xMin: Number(match[1]),
         }))
-        .filter((line) => line.text.length > 0);
+        .filter((line) => line.text.length > 0)
+        .toArray();
 
       const firstBulletLineIndex = lines.findIndex((line) =>
         line.text.includes("Technische Programmverantwortung für die IPv6-Migration"),

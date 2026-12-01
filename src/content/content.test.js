@@ -25,9 +25,8 @@ function collectGermanStrings(value) {
 }
 
 describe("site content", () => {
-  test("publishes the current and future availability without a specific date", () => {
-    expect(siteContent.hero.availability.currentPercentAvailable).toBe(10);
-    expect(siteContent.hero.availability.fullyAvailableDate).toBe("2027");
+  test("publishes the current availability", () => {
+    expect(siteContent.hero.availability.currentPercentAvailable).toBe(20);
   });
 
   test("uses informal German address throughout content copy", () => {

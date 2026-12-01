@@ -39,6 +39,8 @@ const buildGlassMap = (width: number, height: number) => {
 };
 
 const useNavGlassMap = (navRef: RefObject<HTMLDivElement | null>, glassMapRef: RefObject<SVGFEImageElement | null>) => {
+  // Cleanup below clears the debounced timer, disconnects the observer and removes the resize listener.
+  // react-doctor-disable-next-line react-doctor/effect-needs-cleanup
   useEffect(() => {
     const navBar = navRef.current;
     const glassMap = glassMapRef.current;

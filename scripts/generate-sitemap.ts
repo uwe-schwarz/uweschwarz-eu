@@ -12,7 +12,7 @@ interface BunFile {
 
 interface BunRuntime {
   file: (path: string) => BunFile;
-  write: (path: string, data: string) => Promise<unknown>;
+  write: (path: string, data: string) => Promise<number>;
 }
 
 const bunRuntime = (globalThis as typeof globalThis & { Bun?: BunRuntime }).Bun;

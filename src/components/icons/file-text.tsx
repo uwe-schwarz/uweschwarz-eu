@@ -32,7 +32,7 @@ function FileTextIcon({ className, onMouseEnter, onMouseLeave, ref, size = 28, .
   const handleMouseEnter = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (!isControlledRef.current) {
-        controls.start("animate");
+        void controls.start("animate");
       } else {
         onMouseEnter?.(e);
       }
@@ -43,7 +43,7 @@ function FileTextIcon({ className, onMouseEnter, onMouseLeave, ref, size = 28, .
   const handleMouseLeave = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (!isControlledRef.current) {
-        controls.start("normal");
+        void controls.start("normal");
       } else {
         onMouseLeave?.(e);
       }

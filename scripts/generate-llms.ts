@@ -5,7 +5,7 @@ import { siteContent } from "@/content/content";
 import { SITE_URL } from "@/lib/site-config";
 
 interface BunRuntime {
-  write: (path: string, data: string) => Promise<unknown>;
+  write: (path: string, data: string) => Promise<number>;
 }
 
 const bunRuntime = (globalThis as typeof globalThis & { Bun?: BunRuntime }).Bun;
@@ -37,7 +37,7 @@ export function buildLlmsTxt(generatedOn: string) {
     "",
     "Use the Markdown portfolio links below for the most complete, agent-friendly representation of the homepage. The same Markdown is available from the public homepage through HTTP content negotiation with `Accept: text/markdown`.",
     "",
-    `Languages: English and German. Availability: ${availability.currentPercentAvailable}% now and 100% from ${availability.fullyAvailableDate}. Last generated: ${generatedOn}.`,
+    `Languages: English and German. Availability: ${availability.currentPercentAvailable}% available. Last generated: ${generatedOn}.`,
     "",
     "## Portfolio",
     "",

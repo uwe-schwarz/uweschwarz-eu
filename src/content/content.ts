@@ -22,8 +22,6 @@ interface HeroSection {
 interface HeroAvailability {
   currentLine: LocalizedString;
   currentPercentAvailable: number;
-  fullLine: LocalizedString;
-  fullyAvailableDate: string;
   title: LocalizedString;
 }
 
@@ -1309,12 +1307,7 @@ export const siteContent: SiteContent = {
         de: "{percent}% verfügbar",
         en: "{percent}% available",
       },
-      currentPercentAvailable: 10,
-      fullLine: {
-        de: "100% ab {date}",
-        en: "100% from {date}",
-      },
-      fullyAvailableDate: "2027",
+      currentPercentAvailable: 20,
       title: {
         de: "Verfügbarkeit",
         en: "Availability",

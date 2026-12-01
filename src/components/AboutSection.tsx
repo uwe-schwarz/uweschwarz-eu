@@ -8,11 +8,11 @@ import { FlaskIcon } from "@/components/icons/flask";
 
 type IconComponent = React.ComponentType<{ className?: string; size?: number }>;
 
-const iconMap: Record<string, IconComponent> = {
+const iconMap = {
   experience: UsersIcon,
   projects: FolderCheckIcon,
   technologies: FlaskIcon,
-};
+} satisfies Record<string, IconComponent>;
 
 const AboutSection = () => {
   const { t } = useSettings();
@@ -21,7 +21,7 @@ const AboutSection = () => {
   // Stats display (now fully from content)
   const stats = about.stats.map((stat) => ({
     ...stat,
-    icon: iconMap[stat.key] || UsersIcon,
+    icon: iconMap[stat.key as keyof typeof iconMap] || UsersIcon,
   }));
 
   return (

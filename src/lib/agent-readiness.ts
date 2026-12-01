@@ -28,9 +28,8 @@ function formatAvailability(language: Language) {
     "{percent}",
     String(availability.currentPercentAvailable),
   );
-  const fullLine = localize(availability.fullLine, language).replace("{date}", availability.fullyAvailableDate);
 
-  return `${localize(availability.title, language)}: ${currentLine}, ${fullLine}`;
+  return `${localize(availability.title, language)}: ${currentLine}`;
 }
 
 function estimateMarkdownTokens(markdown: string) {
