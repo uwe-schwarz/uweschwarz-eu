@@ -37,7 +37,7 @@
     "@types/react-dom": "^19.3.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "docx": "^9.16.1",
+    "docx": "^9.16.2",
     "embla-carousel-react": "^8.6.0",
     "husky": "^9.1.7",
     "lucide-react": "^1.83.0",
@@ -59,9 +59,6 @@
   },
   "overrides": {
     "postcss": "$postcss"
-  },
-  "engines": {
-    "node": "24.x"
   },
   "packageManager": "bun@1.4.5",
   "trustedDependencies": [

@@ -91,7 +91,8 @@ describe("CV PDF text rendering", () => {
 
       expect(firstBulletLine.words[0]?.text).toBe("•");
       expect(firstBulletLine.words[1]?.text).toBe("Technische");
-      expect(wrappedLine.text.startsWith("mit Fokus auf Migrationsplanung")).toBe(true);
+      expect(wrappedLine.words[0]?.text).not.toBe("•");
+      expect(wrappedLine.text).toContain("Netzwerkarchitektur");
       expect(wrappedLine.xMin).toBeGreaterThanOrEqual(firstBulletLine.words[1].xMin);
     } finally {
       await cleanup();

@@ -184,7 +184,7 @@ export async function buildSite(stylesheetSource?: string) {
   }
   await Bun.write(
     resolve(functionDir, ".vc-config.json"),
-    JSON.stringify({ handler: "index.mjs", launcherType: "Nodejs", maxDuration: 30, runtime: "nodejs24.x" }),
+    JSON.stringify({ handler: "index.mjs", launcherType: "Nodejs", maxDuration: 30, runtime: "nodejs26.x" }),
   );
 
   const hashes = [themeInitScript, languageInitScript].map(
@@ -234,7 +234,7 @@ export async function buildSite(stylesheetSource?: string) {
   }
   await Bun.write(
     resolve(markdownDir, ".vc-config.json"),
-    JSON.stringify({ handler: "index.mjs", launcherType: "Nodejs", maxDuration: 10, runtime: "nodejs24.x" }),
+    JSON.stringify({ handler: "index.mjs", launcherType: "Nodejs", maxDuration: 10, runtime: "nodejs26.x" }),
   );
   for (const language of SUPPORTED_LANGUAGES) {
     const markdown = buildHomepageMarkdown(language);
