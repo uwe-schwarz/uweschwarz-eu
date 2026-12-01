@@ -95,7 +95,7 @@ const hslTripletToHex = (triplet: string): string | null => {
   return `#${toHexChannel((red + match) * 255)}${toHexChannel((green + match) * 255)}${toHexChannel((blue + match) * 255)}`;
 };
 
-const getMagicRingFallbackColors = (theme: "light" | "dark"): { color: string; colorTwo: string } => {
+const getMagicRingFallbackColors = (theme: "light" | "dark") => {
   return theme === "dark"
     ? {
         color: "#8fe8c1",
@@ -107,7 +107,7 @@ const getMagicRingFallbackColors = (theme: "light" | "dark"): { color: string; c
       };
 };
 
-const getMagicRingColors = (theme: "light" | "dark"): { color: string; colorTwo: string } => {
+const getMagicRingColors = (theme: "light" | "dark") => {
   if (typeof window === "undefined") {
     return getMagicRingFallbackColors(theme);
   }
@@ -221,11 +221,9 @@ const HeroSection = () => {
     minFontSize: 18,
   });
   const percentAvailable = Math.min(Math.max(hero.availability.currentPercentAvailable, 0), 100);
-  const availabilitySummary = `${formatTemplate(t(hero.availability.currentLine), {
+  const availabilitySummary = formatTemplate(t(hero.availability.currentLine), {
     percent: percentAvailable,
-  })} · ${formatTemplate(t(hero.availability.fullLine), {
-    date: hero.availability.fullyAvailableDate,
-  })}`;
+  });
 
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {

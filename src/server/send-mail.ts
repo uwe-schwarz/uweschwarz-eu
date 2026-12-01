@@ -50,13 +50,16 @@ export async function sendMail(request: Request): Promise<Response> {
       .replaceAll(/[\r\n"<>]/g, "")
       .replaceAll(/\s+/g, " ")
       .trim() || "Website visitor";
-  const replacements: Record<string, string> = {
+  const replacements = {
     "2099": String(submittedAt.getUTCFullYear()),
     CONTACT_EMAIL_TOKEN: escapeHtml(values.email),
     CONTACT_MESSAGE_TOKEN: escapeHtml(values.message).replaceAll(/\r?\n/g, "<br />"),
     CONTACT_NAME_TOKEN: escapeHtml(values.name),
   };
-  const html = template.replaceAll(/CONTACT_(?:EMAIL|NAME|MESSAGE)_TOKEN|2099/g, (token) => replacements[token]);
+  const html = template.replaceAll(
+    /CONTACT_(?:EMAIL|NAME|MESSAGE)_TOKEN|2099/g,
+    (token) => replacements[token as keyof typeof replacements],
+  );
   try {
     const response = await fetch("https://api.resend.com/emails", {
       body: JSON.stringify({

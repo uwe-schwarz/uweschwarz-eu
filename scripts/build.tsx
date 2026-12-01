@@ -139,10 +139,12 @@ export async function buildSite(stylesheetSource?: string) {
           <link href="/us.svg" rel="icon" type="image/svg+xml" />
           <link href={cssUrl} rel="stylesheet" />
           {fontUrls
+            .values()
             .filter((_, index) => index !== 1)
             .map((href) => (
               <link as="font" crossOrigin="anonymous" href={href} key={href} rel="preload" type="font/woff2" />
-            ))}
+            ))
+            .toArray()}
           <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
           {pageId !== "404" && <script dangerouslySetInnerHTML={{ __html: languageInitScript }} />}
           <script src={scriptUrl} type="module" />
@@ -193,7 +195,16 @@ export async function buildSite(stylesheetSource?: string) {
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "X-Content-Type-Options": "nosniff",
   };
-  const routes: Array<Record<string, unknown>> = [
+  const routes: Array<{
+    src?: string;
+    dest?: string;
+    continue?: boolean;
+    headers?: Record<string, string>;
+    has?: Array<{ key: string; type: string; value: string }>;
+    locale?: { cookie: string; redirect: Record<string, string> };
+    handle?: string;
+    status?: number;
+  }> = [
     { continue: true, headers, src: "/(.*)" },
     {
       continue: true,

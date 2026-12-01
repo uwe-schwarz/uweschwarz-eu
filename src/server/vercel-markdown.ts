@@ -25,7 +25,7 @@ export default async function handler(request: IncomingMessage, response: Server
         : detectPreferredLanguage(request.headers["accept-language"])
       : "en";
   const markdown = !negotiate || hasMarkdownAcceptHeader(request.headers.accept ?? null);
-  const headers: Record<string, string> = {
+  const headers = {
     "Content-Language": language,
     "Content-Type": markdown ? "text/markdown; charset=utf-8" : "text/html; charset=utf-8",
     Link: '</llms.txt>; rel="describedby"; type="text/plain", </sitemap>; rel="service-doc"; type="text/html"',
@@ -42,8 +42,12 @@ export default async function handler(request: IncomingMessage, response: Server
   }
   const content = await readFile(new URL(`./pages/${language}.${markdown ? "md" : "html"}`, import.meta.url), "utf8");
   if (markdown) {
-    headers["x-markdown-tokens"] = String(content.trim().split(/\s+/).filter(Boolean).length);
+    response.writeHead(200, {
+      ...headers,
+      "x-markdown-tokens": String(content.trim().split(/\s+/).filter(Boolean).length),
+    });
+  } else {
+    response.writeHead(200, headers);
   }
-  response.writeHead(200, headers);
   response.end(request.method === "HEAD" ? undefined : content);
 }

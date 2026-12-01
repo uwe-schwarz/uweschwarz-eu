@@ -3,21 +3,21 @@
 
 export const CV_ASSETS = {
   de: {
-    docx: "/uwe-schwarz-cv-de-2026-10-12.docx",
-    pdf: "/uwe-schwarz-cv-de-2026-10-12.pdf",
+    docx: "/uwe-schwarz-cv-de-2026-12-01.docx",
+    pdf: "/uwe-schwarz-cv-de-2026-12-01.pdf",
   },
   en: {
-    docx: "/uwe-schwarz-cv-en-2026-10-12.docx",
-    pdf: "/uwe-schwarz-cv-en-2026-10-12.pdf",
+    docx: "/uwe-schwarz-cv-en-2026-12-01.docx",
+    pdf: "/uwe-schwarz-cv-en-2026-12-01.pdf",
   },
 } as const;
 
 export const CV_SOURCE = {
-  contentDate: "2026-10-12",
-  contentHash: "5c93a82d98182bfa764a227f0f50d84854574baf9e59a3bb0cb6c9eb8066f333",
+  contentDate: "2026-12-01",
+  contentHash: "79c245cf24e30b620deecaab4f61801e2a1ef31bb088d0e3451be97701632aaf",
 } as const;
 
 export const CV_LAST_UPDATED = {
-  de: "Letzte Aktualisierung: Oktober 2026",
-  en: "Last updated: October 2026",
+  de: "Letzte Aktualisierung: Dezember 2026",
+  en: "Last updated: December 2026",
 } as const;
