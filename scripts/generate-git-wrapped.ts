@@ -5,6 +5,7 @@ import { siteContent } from "@/content/content";
 import type { GitWrappedTheme } from "@/content/content";
 
 // The card is served from this site so visitors never request git-wrapped.com directly.
+// The scheduled refresh-git-wrapped workflow runs this and commits changed snapshots.
 const THEME_IDS: Record<GitWrappedTheme, string> = { dark: "0", light: "1" };
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 

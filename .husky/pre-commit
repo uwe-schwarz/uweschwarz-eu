@@ -3,5 +3,4 @@ if [ "$branch" = "main" ]; then
   bun run generate:cv      && git add public/uwe-schwarz\* src/generated/cv-assets.ts
   bun run generate:llms    && git add public/llms.txt
   bun run generate:sitemap && git add public/sitemap.xml
-  bun run generate:git-wrapped && git add public/git-wrapped
 fi
