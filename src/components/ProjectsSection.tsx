@@ -10,7 +10,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 
 const ProjectsSection = () => {
   const { t } = useSettings();
-  const { projects } = siteContent;
+  const { gitWrapped, projects } = siteContent;
 
   return (
     <section className="section-padding section-muted-blend" id="projects">
@@ -81,6 +81,35 @@ const ProjectsSection = () => {
             <CarouselPrevious className="flex" />
             <CarouselNext className="flex" />
           </Carousel>
+        </div>
+
+        <div className="mt-14 flex justify-center reveal-up">
+          <a
+            className="block w-full max-w-[600px] overflow-hidden rounded-2xl shadow-lg shadow-black/[0.04] hover-lift dark:shadow-black/20"
+            href={gitWrapped.href}
+            rel="noreferrer"
+            target="_blank"
+          >
+            {/* Two images so the card follows the site theme toggle; browsers skip lazy images that are hidden. */}
+            <img
+              alt={t(gitWrapped.imageAlt)}
+              className="block h-auto w-full dark:hidden"
+              decoding="async"
+              height={630}
+              loading="lazy"
+              src={gitWrapped.images.light}
+              width={1200}
+            />
+            <img
+              alt={t(gitWrapped.imageAlt)}
+              className="hidden h-auto w-full dark:block"
+              decoding="async"
+              height={630}
+              loading="lazy"
+              src={gitWrapped.images.dark}
+              width={1200}
+            />
+          </a>
         </div>
 
         {siteContent.projectsSectionMore && (

@@ -63,6 +63,16 @@ interface Project {
   title: LocalizedString;
 }
 
+export interface GitWrapped {
+  href: string;
+  imageAlt: LocalizedString;
+  images: Record<GitWrappedTheme, string>;
+  username: string;
+  year: number;
+}
+
+export type GitWrappedTheme = "dark" | "light";
+
 export interface Skill {
   category: "languages" | "management" | "security" | "infrastructure" | "tools" | "ai";
   level: number;
@@ -224,6 +234,7 @@ export interface SiteContent {
   experienceSmallProjectsSubtitle: LocalizedString;
   experienceSmallProjectsTitle: LocalizedString;
   footer: Footer;
+  gitWrapped: GitWrapped;
   hero: HeroSection;
   imprint: ImprintSection;
   llms?: LLMSSection;
@@ -1300,6 +1311,19 @@ export const siteContent: SiteContent = {
       en: "Built with modern web technologies and a passion for clean code.",
       de: "Erstellt mit modernen Web-Technologien und einer Leidenschaft für sauberen Code.",
     },*/
+  },
+  gitWrapped: {
+    href: "https://git-wrapped.com/2026/uwe-schwarz",
+    imageAlt: {
+      de: "GitHub Wrapped 2026 von @uwe-schwarz",
+      en: "@uwe-schwarz's GitHub Wrapped 2026",
+    },
+    images: {
+      dark: "/git-wrapped/uwe-schwarz-2026-dark.png",
+      light: "/git-wrapped/uwe-schwarz-2026-light.png",
+    },
+    username: "uwe-schwarz",
+    year: 2026,
   },
   hero: {
     availability: {

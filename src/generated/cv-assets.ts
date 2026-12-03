@@ -3,18 +3,18 @@
 
 export const CV_ASSETS = {
   de: {
-    docx: "/uwe-schwarz-cv-de-2026-12-01.docx",
-    pdf: "/uwe-schwarz-cv-de-2026-12-01.pdf",
+    docx: "/uwe-schwarz-cv-de-2026-12-03.docx",
+    pdf: "/uwe-schwarz-cv-de-2026-12-03.pdf",
   },
   en: {
-    docx: "/uwe-schwarz-cv-en-2026-12-01.docx",
-    pdf: "/uwe-schwarz-cv-en-2026-12-01.pdf",
+    docx: "/uwe-schwarz-cv-en-2026-12-03.docx",
+    pdf: "/uwe-schwarz-cv-en-2026-12-03.pdf",
   },
 } as const;
 
 export const CV_SOURCE = {
-  contentDate: "2026-12-01",
-  contentHash: "79c245cf24e30b620deecaab4f61801e2a1ef31bb088d0e3451be97701632aaf",
+  contentDate: "2026-12-03",
+  contentHash: "e614a5ea451bded2fc73c2314004f89a622e72681b2cf6f7618ae14a6369e1ea",
 } as const;
 
 export const CV_LAST_UPDATED = {

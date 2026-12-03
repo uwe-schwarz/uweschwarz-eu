@@ -90,6 +90,7 @@ export function buildHomepageMarkdown(language: Language) {
       `- **${localize(project.title, language)}**`,
       `  ${localize(project.description, language)}`,
     ]),
+    `- [${localize(siteContent.gitWrapped.imageAlt, language)}](${siteContent.gitWrapped.href})`,
     "",
     `## ${localize(SECTION_TITLES.contact, language)}`,
     "",

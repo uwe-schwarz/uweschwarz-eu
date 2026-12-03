@@ -15,6 +15,7 @@
     "generate:sitemap": "bun scripts/generate-sitemap.ts",
     "generate:llms": "bun scripts/generate-llms.ts",
     "generate:cv": "bun scripts/generate-cv-assets.ts && bun scripts/generate-sitemap.ts",
+    "generate:git-wrapped": "bun scripts/generate-git-wrapped.ts",
     "doctor": "react-doctor --scope changed --base main --no-score --blocking warning",
     "doctor:full": "react-doctor --scope full --blocking warning",
     "prepare": "husky",

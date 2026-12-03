@@ -26,7 +26,7 @@ Always rely on Bun for package management or scripting; avoid npm/pnpm commands.
 
 ## Git hooks
 
-A pre-commit hook is configured with Husky. When committing on the `main` branch it runs the Bun scripts that regenerate the CV assets, `llms.txt`, and the sitemap, then stages `public/uwe-schwarz-*`, `public/llms.txt`, `public/sitemap.xml`, and `src/generated/cv-assets.ts`. Make sure those generated artifacts stay current before merging changes into `main`.
+A pre-commit hook is configured with Husky. When committing on the `main` branch it runs the Bun scripts that regenerate the CV assets, `llms.txt`, the sitemap and the self-hosted GitHub Wrapped card snapshots, then stages `public/uwe-schwarz-*`, `public/llms.txt`, `public/sitemap.xml`, `public/git-wrapped/`, and `src/generated/cv-assets.ts`. Make sure those generated artifacts stay current before merging changes into `main`.
 
 ## Internationalization
 
