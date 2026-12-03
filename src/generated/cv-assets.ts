@@ -14,7 +14,7 @@ export const CV_ASSETS = {
 
 export const CV_SOURCE = {
   contentDate: "2026-12-03",
-  contentHash: "e614a5ea451bded2fc73c2314004f89a622e72681b2cf6f7618ae14a6369e1ea",
+  contentHash: "1bfb3b935ff3bd3f7d31283bb76508e3022b9e8b6fb02e83f97ec92e7bc816d8",
 } as const;
 
 export const CV_LAST_UPDATED = {

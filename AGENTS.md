@@ -28,7 +28,7 @@ Always rely on Bun for package management or scripting; avoid npm/pnpm commands.
 
 A pre-commit hook is configured with Husky. When committing on the `main` branch it runs the Bun scripts that regenerate the CV assets, `llms.txt`, and the sitemap, then stages `public/uwe-schwarz-*`, `public/llms.txt`, `public/sitemap.xml`, and `src/generated/cv-assets.ts`. Make sure those generated artifacts stay current before merging changes into `main`.
 
-The scheduled `Refresh GitHub Wrapped card` workflow owns the self-hosted snapshots in `public/git-wrapped/`: it refreshes them daily and pushes a commit to `main` only when a card changed, which deploys through Vercel's Git integration. Do not commit local refreshes, because git-wrapped.com edge caches can return older cards; pull before committing locally.
+The scheduled `Refresh GitHub Wrapped card` workflow owns the self-hosted snapshots in `public/git-wrapped/` and `src/generated/git-wrapped.ts`. git-wrapped.com only renders the current year, so the workflow refreshes the card daily from June to December (plus late on 31 December), keeps that final card from January to May, and switches to the new year on its first June run. It pushes a commit to `main` only when something changed, which deploys through Vercel's Git integration; a monthly run keeps the schedule from being disabled for inactivity. Do not commit local refreshes, because git-wrapped.com edge caches can return older cards; pull before committing locally.
 
 ## Internationalization
 

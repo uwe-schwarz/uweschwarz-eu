@@ -1,11 +1,19 @@
 name: Refresh GitHub Wrapped card
 
+# git-wrapped.com only renders the current year's card. Refresh it daily from June to
+# December, capture the year's final card late on 31 December, and keep it from January
+# to May. The script switches to the new year's card on the first run in June.
 on:
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "17 4 * 6-12 *"
+    - cron: "47 21 31 12 *"
+    # Monthly keep-alive: GitHub disables schedules in public repositories after 60 days
+    # without repository activity, which would otherwise stop the June switch.
+    - cron: "17 4 1 1-5 *"
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
 
 concurrency:
@@ -17,6 +25,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Keep the schedule enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable refresh-git-wrapped.yml --repo "$GITHUB_REPOSITORY"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -24,17 +37,19 @@ jobs:
           bun-version-file: package.json
 
       # The script only needs local source files, so no dependency install (and no Husky hooks) is required.
+      # From January to May it exits without changes.
       - run: bun scripts/generate-git-wrapped.ts
 
       # A push to main triggers the Vercel production deployment.
       - name: Commit changed card snapshots
         run: |
-          if [ -z "$(git status --porcelain -- public/git-wrapped)" ]; then
+          paths="public/git-wrapped src/generated/git-wrapped.ts"
+          if [ -z "$(git status --porcelain -- $paths)" ]; then
             echo "GitHub Wrapped card unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/git-wrapped
+          git add -A -- $paths
           git commit -m "Refresh GitHub Wrapped card"
           git push

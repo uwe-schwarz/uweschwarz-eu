@@ -16,7 +16,7 @@ const iconMap = {
 
 const AboutSection = () => {
   const { t } = useSettings();
-  const { about } = siteContent;
+  const { about, gitWrapped } = siteContent;
 
   // Stats display (now fully from content)
   const stats = about.stats.map((stat) => ({
@@ -62,10 +62,10 @@ const AboutSection = () => {
             </div>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:col-span-5 reveal-up">
+          {/* Stats, stacked beside the GitHub Wrapped card once both columns are tall enough to match */}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:col-span-5 xl:col-span-2 xl:grid-cols-1 reveal-up">
             {stats.map((stat) => (
-              <div className="glass-panel hover-lift flex items-center gap-4 p-6" key={stat.key}>
+              <div className="glass-panel hover-lift flex items-center gap-4 p-6 xl:py-5" key={stat.key}>
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <stat.icon size={24} />
                 </div>
@@ -77,6 +77,36 @@ const AboutSection = () => {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* GitHub Wrapped card, framed like the portrait */}
+          <div className="w-full max-w-3xl justify-self-center lg:col-span-5 xl:col-span-3 xl:max-w-none reveal-up">
+            <a
+              className="glass-panel hover-lift flex h-full items-center p-2"
+              href={gitWrapped.href}
+              rel="noreferrer"
+              target="_blank"
+            >
+              {/* Two images so the card follows the site theme toggle; browsers skip lazy images that are hidden. */}
+              <img
+                alt={t(gitWrapped.imageAlt)}
+                className="block h-auto w-full rounded-xl dark:hidden"
+                decoding="async"
+                height={630}
+                loading="lazy"
+                src={gitWrapped.images.light}
+                width={1200}
+              />
+              <img
+                alt={t(gitWrapped.imageAlt)}
+                className="hidden h-auto w-full rounded-xl dark:block"
+                decoding="async"
+                height={630}
+                loading="lazy"
+                src={gitWrapped.images.dark}
+                width={1200}
+              />
+            </a>
           </div>
         </div>
       </div>

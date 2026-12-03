@@ -1,3 +1,6 @@
+import { GIT_WRAPPED_YEAR } from "@/generated/git-wrapped";
+import { GIT_WRAPPED_USERNAME, gitWrappedImagePath, gitWrappedPageUrl } from "@/lib/git-wrapped";
+import type { GitWrappedTheme } from "@/lib/git-wrapped";
 import type { LocalizedString } from "@/lib/localization";
 import { SITE_URL } from "@/lib/site-config";
 
@@ -67,11 +70,7 @@ export interface GitWrapped {
   href: string;
   imageAlt: LocalizedString;
   images: Record<GitWrappedTheme, string>;
-  username: string;
-  year: number;
 }
-
-export type GitWrappedTheme = "dark" | "light";
 
 export interface Skill {
   category: "languages" | "management" | "security" | "infrastructure" | "tools" | "ai";
@@ -1313,17 +1312,15 @@ export const siteContent: SiteContent = {
     },*/
   },
   gitWrapped: {
-    href: "https://git-wrapped.com/2026/uwe-schwarz",
+    href: gitWrappedPageUrl(GIT_WRAPPED_YEAR),
     imageAlt: {
-      de: "GitHub Wrapped 2026 von @uwe-schwarz",
-      en: "@uwe-schwarz's GitHub Wrapped 2026",
+      de: `GitHub Wrapped ${GIT_WRAPPED_YEAR} von @${GIT_WRAPPED_USERNAME}`,
+      en: `@${GIT_WRAPPED_USERNAME}'s GitHub Wrapped ${GIT_WRAPPED_YEAR}`,
     },
     images: {
-      dark: "/git-wrapped/uwe-schwarz-2026-dark.png",
-      light: "/git-wrapped/uwe-schwarz-2026-light.png",
+      dark: gitWrappedImagePath(GIT_WRAPPED_YEAR, "dark"),
+      light: gitWrappedImagePath(GIT_WRAPPED_YEAR, "light"),
     },
-    username: "uwe-schwarz",
-    year: 2026,
   },
   hero: {
     availability: {
