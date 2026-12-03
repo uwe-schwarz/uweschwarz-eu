@@ -28,6 +28,8 @@ Always rely on Bun for package management or scripting; avoid npm/pnpm commands.
 
 A pre-commit hook is configured with Husky. When committing on the `main` branch it runs the Bun scripts that regenerate the CV assets, `llms.txt`, the sitemap and the self-hosted GitHub Wrapped card snapshots, then stages `public/uwe-schwarz-*`, `public/llms.txt`, `public/sitemap.xml`, `public/git-wrapped/`, and `src/generated/cv-assets.ts`. Make sure those generated artifacts stay current before merging changes into `main`.
 
+The scheduled `Refresh GitHub Wrapped card` workflow refreshes `public/git-wrapped/` daily and pushes a commit to `main` only when a card changed, which deploys through Vercel's Git integration. Pull before committing locally.
+
 ## Internationalization
 
 The application includes browser language detection that automatically detects the user's preferred language and serves content accordingly. Both languages are generated at build time. Vercel static routing and early browser scripts handle language detection. Keep localized URLs, saved language preferences and query/hash preservation intact.
