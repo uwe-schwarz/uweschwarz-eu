@@ -43,9 +43,9 @@ const languageInitScript = `(() => {
 })();`;
 
 export async function buildSite(stylesheetSource?: string) {
+  // generate:cv also regenerates the sitemap after the CV assets it lists.
   run("generate:cv");
   run("generate:llms");
-  run("generate:sitemap");
   await rm(output, { force: true, recursive: true });
   await mkdir(staticDir, { recursive: true });
   await cp(resolve(root, "public"), staticDir, { recursive: true });
