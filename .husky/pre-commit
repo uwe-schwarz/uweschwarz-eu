@@ -1,6 +1,9 @@
 branch=$(git symbolic-ref --short HEAD)
 if [ "$branch" = "main" ]; then
-  bun run generate:cv      && git add public/uwe-schwarz\* src/generated/cv-assets.ts
-  bun run generate:llms    && git add public/llms.txt
-  bun run generate:sitemap && git add public/sitemap.xml
+  # Husky runs this with `sh -e`, so a failing generator aborts the commit.
+  # generate:cv also regenerates the sitemap after the CV assets.
+  bun run generate:cv
+  git add public/uwe-schwarz\* src/generated/cv-assets.ts public/sitemap.xml
+  bun run generate:llms
+  git add public/llms.txt
 fi
