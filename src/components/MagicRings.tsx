@@ -111,6 +111,38 @@ const assignRef = <T,>(ref: Ref<T> | undefined, value: T) => {
   }
 };
 
+function animateWhileVisible(mount: HTMLElement, draw: FrameRequestCallback) {
+  let frame: number | undefined;
+  const animate = (time: number) => {
+    draw(time);
+    frame = requestAnimationFrame(animate);
+  };
+  const setVisible = (visible: boolean) => {
+    if (visible && frame === undefined) {
+      frame = requestAnimationFrame(animate);
+    } else if (!visible && frame !== undefined) {
+      cancelAnimationFrame(frame);
+      frame = undefined;
+    }
+  };
+  const observer =
+    typeof IntersectionObserver === "undefined"
+      ? null
+      : new IntersectionObserver((entries) => {
+          setVisible(entries.at(-1)?.isIntersecting ?? false);
+        });
+  if (observer) {
+    observer.observe(mount);
+  } else {
+    setVisible(true);
+  }
+  return () => {
+    observer?.disconnect();
+    observer?.takeRecords();
+    setVisible(false);
+  };
+}
+
 function MagicRings({
   attenuation = 10,
   baseRadius = 0.35,
@@ -330,9 +362,8 @@ function MagicRings({
     window.addEventListener("resize", resize);
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(mount);
-    let animationFrame = 0;
 
-    const animate = (time: number) => {
+    const stopAnimation = animateWhileVisible(mount, (time) => {
       const props = propsRef.current;
 
       smoothMouseRef.current[0] += (mouseRef.current[0] - smoothMouseRef.current[0]) * 0.08;
@@ -367,12 +398,10 @@ function MagicRings({
       scalar("uTime", time * 0.001 * props.speed);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      animationFrame = requestAnimationFrame(animate);
-    };
-    animationFrame = requestAnimationFrame(animate);
+    });
 
     return () => {
-      cancelAnimationFrame(animationFrame);
+      stopAnimation();
       window.removeEventListener("resize", resize);
       resizeObserver.disconnect();
       canvas.remove();

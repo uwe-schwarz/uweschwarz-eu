@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { siteContent } from "@/content/content";
 import { useSettings } from "@/contexts/settings-hook";
@@ -48,10 +48,15 @@ const ContactFormCard = () => {
   const { contact } = siteContent;
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const pending = useRef(false);
 
   const [invalidFields, setInvalidFields] = useState<Array<ContactField>>([]);
 
   const onSubmit = async (values: ContactValues, formElement: HTMLFormElement): Promise<ContactToolResponse> => {
+    if (pending.current) {
+      return { message: "Another inquiry is already being sent.", success: false };
+    }
+    pending.current = true;
     setIsSubmitting(true);
 
     try {
@@ -66,6 +71,7 @@ const ContactFormCard = () => {
           "Content-Type": "application/json",
         },
         method: "POST",
+        signal: AbortSignal.timeout(35_000),
       });
 
       if (!response.ok) {
@@ -94,8 +100,11 @@ const ContactFormCard = () => {
         description: t(contact.formStatus.sentDescription),
         title: t(contact.formStatus.sentTitle),
       });
-      formElement.reset();
-      setInvalidFields([]);
+      const current = readContactValues(formElement);
+      if (current.name === values.name && current.email === values.email && current.message === values.message) {
+        formElement.reset();
+        setInvalidFields([]);
+      }
       return {
         message: t(contact.formStatus.sentDescription),
         success: true,
@@ -104,7 +113,6 @@ const ContactFormCard = () => {
       const fallbackErrorDescription = t(contact.formStatus.errorDescription);
       const toastDescription =
         error instanceof Error && error.message.trim() ? error.message : fallbackErrorDescription;
-      console.error("Error sending message:", error);
       toast({
         description: toastDescription,
         title: t(contact.formStatus.errorTitle),
@@ -115,6 +123,7 @@ const ContactFormCard = () => {
         success: false,
       };
     } finally {
+      pending.current = false;
       setIsSubmitting(false);
     }
   };
@@ -144,7 +153,9 @@ const ContactFormCard = () => {
   return (
     <form
       {...webMcpFormAttributes}
+      action="/api/send-mail"
       className="glass-panel p-8"
+      method="post"
       onChange={(event) => {
         if (invalidFields.length > 0) {
           const values = readContactValues(event.currentTarget);

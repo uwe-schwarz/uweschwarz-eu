@@ -71,8 +71,11 @@ export async function sendMail(request: Request): Promise<Response> {
       }),
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       method: "POST",
+      redirect: "error",
       signal: AbortSignal.timeout(15_000),
     });
+    // Delivery depends only on the status. Cleanup must not turn a success into a retry.
+    await response.body?.cancel().catch(() => undefined);
     if (!response.ok) {
       console.error("Mail provider rejected delivery:", response.status);
       return Response.json({ error: "Failed to send email" }, { status: 502 });

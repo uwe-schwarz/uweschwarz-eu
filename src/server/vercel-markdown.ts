@@ -4,6 +4,25 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { hasMarkdownAcceptHeader } from "@/lib/content-negotiation";
 import { detectPreferredLanguage } from "@/lib/detect-language";
 import { isSupportedLanguage } from "@/lib/i18n";
+import type { Language } from "@/contexts/settings-hook";
+
+// Each deployment ships exactly two immutable Markdown files. Share concurrent reads.
+const markdownPages = new Map<Language, Promise<{ content: string; tokens: string }>>();
+
+function getMarkdown(language: Language) {
+  const cached = markdownPages.get(language);
+  if (cached) {
+    return cached;
+  }
+  const page = readFile(new URL(`./pages/${language}.md`, import.meta.url), "utf8")
+    .then((content) => ({ content, tokens: String(content.trim().split(/\s+/).filter(Boolean).length) }))
+    .catch((error: unknown) => {
+      markdownPages.delete(language);
+      throw error;
+    });
+  markdownPages.set(language, page);
+  return page;
+}
 
 // Only content-negotiated requests reach this function. Normal page requests
 // are served directly from static HTML without invoking a function.
@@ -40,14 +59,13 @@ export default async function handler(request: IncomingMessage, response: Server
     response.end();
     return;
   }
-  const content = await readFile(new URL(`./pages/${language}.${markdown ? "md" : "html"}`, import.meta.url), "utf8");
   if (markdown) {
-    response.writeHead(200, {
-      ...headers,
-      "x-markdown-tokens": String(content.trim().split(/\s+/).filter(Boolean).length),
-    });
-  } else {
-    response.writeHead(200, headers);
+    const { content, tokens } = await getMarkdown(language);
+    response.writeHead(200, { ...headers, "x-markdown-tokens": tokens });
+    response.end(request.method === "HEAD" ? undefined : content);
+    return;
   }
+  const content = await readFile(new URL(`./pages/${language}.html`, import.meta.url), "utf8");
+  response.writeHead(200, headers);
   response.end(request.method === "HEAD" ? undefined : content);
 }
