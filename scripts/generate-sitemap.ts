@@ -1,32 +1,14 @@
-import fs from "node:fs";
-import fsPromises from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { writeFile } from "node:fs/promises";
 import path from "node:path";
+import { formatLocalDateStamp } from "./cvAssetDates";
 import { CV_ASSETS } from "../src/generated/cv-assets";
 import { SITE_URL } from "../src/lib/site-config";
 
-const scriptDir = import.meta.dirname;
+const root = path.resolve(import.meta.dirname, "..");
 
-interface BunFile {
-  lastModified: number;
-}
-
-interface BunRuntime {
-  file: (path: string) => BunFile;
-  write: (path: string, data: string) => Promise<number>;
-}
-
-const bunRuntime = (globalThis as typeof globalThis & { Bun?: BunRuntime }).Bun;
-
-function getFileMtime(filePath: string) {
-  if (bunRuntime) {
-    return bunRuntime.file(filePath).lastModified;
-  }
-
-  try {
-    return fs.statSync(filePath).mtimeMs;
-  } catch {
-    return 0;
-  }
+function git(...args: Array<string>) {
+  return execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
 }
 
 const urls = [
@@ -189,36 +171,34 @@ const urls = [
   },
 ];
 
-function getLatestMtime(files: Array<string>) {
-  let latest = 0;
-  for (const file of files) {
-    const mtime = getFileMtime(path.join(scriptDir, "..", file));
-    if (mtime > latest) {
-      latest = mtime;
-    }
-  }
-  return latest ? new Date(latest).toISOString().split("T")[0] : new Date().toISOString().split("T")[0];
+function getLastModified(files: Array<string>) {
+  const hasUncommittedChanges = git("status", "--porcelain", "--", ...files) !== "";
+  const commitDate = hasUncommittedChanges ? "" : git("log", "-1", "--format=%cs", "--", ...files);
+  return commitDate || formatLocalDateStamp(new Date());
 }
 
-const xml = `<?xml version="1.0" encoding="UTF-8"?>
+function buildSitemap() {
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls
   .map(
     ({ files, priority, url }) => `
   <url>
     <loc>${SITE_URL}${url}</loc>
-    <lastmod>${getLatestMtime(files)}</lastmod>
+    <lastmod>${getLastModified(files)}</lastmod>
     <priority>${priority}</priority>
   </url>
 `,
   )
   .join("")}
 </urlset>`;
-
-const outputPath = path.join(scriptDir, "../public/sitemap.xml");
-if (bunRuntime) {
-  await bunRuntime.write(outputPath, xml);
-} else {
-  await fsPromises.writeFile(outputPath, xml);
 }
-console.log("sitemap.xml generated!");
+
+// Hosted builds use shallow clones without the history needed for these dates,
+// so they publish the committed sitemap.
+if (process.env.VERCEL || process.env.CI || git("rev-parse", "--is-shallow-repository") === "true") {
+  console.log("Keeping the committed sitemap.xml: full Git history is unavailable.");
+} else {
+  await writeFile(path.join(root, "public/sitemap.xml"), buildSitemap());
+  console.log("sitemap.xml generated!");
+}
